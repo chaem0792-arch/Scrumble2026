@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DuFlow - 로그인</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<!-- 학생 시안: assets/로그인_시안.jpg (ASSIGN MANAGEMENT 휴대폰 로그인 화면) -->
+<a href="../../index.html" style="position:fixed;top:16px;left:20px;font-size:14px;color:#1d3466">← 동아리 허브</a>
+<div class="auth-page">
+  <div class="auth-card">
+    <div class="auth-logo">ASSIGN 📝<small>MANAGEMENT</small></div>
+    <h2>Welcome Back!</h2>
+
+    <form id="loginForm">
+      <label for="id">Username / ID</label>
+      <input id="id" placeholder="Enter your ID" required>
+      <label for="pw">Password</label>
+      <input id="pw" type="password" placeholder="비밀번호" required>
+      <!-- TODO(REG04_SCHOOL): 로그인할 때 중고등/대학 선택, 학교 이름 선택 -->
+      <button class="btn-main" type="submit">Log In</button>
+    </form>
+    <div class="auth-msg" id="msg"></div>
+
+    <div class="auth-links">
+      <a href="register.html">Sign Up</a>
+      <a href="#" onclick="alert('비밀번호 찾기는 아직 만들지 않았어요.'); return false;">Forgot Password?</a>
+      <!-- TODO: 비밀번호 찾기 기능 -->
+    </div>
+
+    <!-- TODO(REG02_SOCIAL01): 카카오/네이버 소셜 로그인 버튼 -->
+
+    <p class="slogan">⏰ Don't put off today's assignments until tomorrow.</p>
+  </div>
+</div>
+
+<script>
+  // 회원 정보는 register.html 에서 localStorage("duflow_users")에 저장됨
+  // TODO(SEC01_ENCRYPTION): 지금은 비밀번호를 그대로 저장함 → 암호화해서 저장하기
+  document.getElementById("loginForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const id = document.getElementById("id").value.trim();
+    const pw = document.getElementById("pw").value;
+    const users = JSON.parse(localStorage.getItem("duflow_users") || "{}");
+
+    // 체험용 계정: demo / 1234 (회원가입 없이 둘러보기)
+    if ((id === "demo" && pw === "1234") || (users[id] && users[id].pw === pw)) {
+      localStorage.setItem("duflow_isLoggedIn", "true");
+      localStorage.setItem("duflow_currentUser", users[id] ? users[id].name : "김듀플");
+      location.href = "index.html";
+    } else {
+      document.getElementById("msg").textContent = "아이디 또는 비밀번호가 틀렸습니다.";
+    }
+  });
+</script>
+</body>
+</html>

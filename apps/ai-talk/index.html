@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 대화 연습 - 홈</title>
+  <!-- 인터넷이 안 될 때를 대비한 디자인 파일 (새 클래스를 쓰려면 아래 CDN이 필요해요) -->
+  <link rel="stylesheet" href="css/tailwind.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<!-- 학생들이 만든 "첫 화면(웹사이트버전).html" 디자인을 그대로 쓰고,
+     버튼과 카드가 실제로 다른 화면으로 이동하도록 연결만 했습니다. -->
+<body class="bg-slate-950 text-white min-h-screen font-sans">
+<div class="flex min-h-screen">
+  <aside id="sidebar" class="w-72 bg-slate-900 border-r border-slate-800 p-6 flex flex-col"></aside>
+
+  <main class="flex-1 p-10 overflow-y-auto">
+    <header class="flex items-center justify-between mb-10">
+      <div>
+        <p class="text-slate-400">오늘도 대화 실력을 성장시켜보세요</p>
+        <h2 id="hello" class="text-4xl font-bold mt-2"></h2>
+      </div>
+      <a href="settings.html" class="bg-slate-900 border border-slate-800 px-5 py-3 rounded-2xl hover:bg-slate-800 transition">프로필 보기</a>
+    </header>
+
+    <div class="grid grid-cols-12 gap-8">
+      <div class="col-span-8 space-y-8">
+
+        <!-- Level Card -->
+        <!-- TODO(AGT03_SCORING, AGT03_LEV): 아래 숫자는 모두 디자인용 고정값.
+             대화 점수를 쌓아 XP/레벨/총 연습 횟수가 실제로 바뀌게 만들기 -->
+        <section class="bg-gradient-to-br from-indigo-500 to-violet-600 rounded-[32px] p-8 relative overflow-hidden shadow-2xl">
+          <div class="absolute top-0 right-0 w-72 h-72 bg-white/10 rounded-full blur-3xl"></div>
+          <div class="relative z-10">
+            <div class="flex items-start justify-between mb-8">
+              <div>
+                <p class="text-indigo-100">현재 레벨</p>
+                <h3 class="text-6xl font-bold mt-3">Lv. 12</h3>
+                <p class="mt-3 text-indigo-100">다음 레벨까지 180XP 남음</p>
+              </div>
+              <div class="w-24 h-24 rounded-3xl bg-yellow-300 text-slate-900 flex items-center justify-center text-4xl shadow-2xl">⭐</div>
+            </div>
+            <div class="mb-3 flex items-center justify-between text-sm text-indigo-100"><span>820 / 1000 XP</span><span>82%</span></div>
+            <div class="w-full h-4 bg-white/10 rounded-full overflow-hidden"><div class="h-full w-[82%] bg-white rounded-full"></div></div>
+            <div class="grid grid-cols-3 gap-5 mt-8">
+              <div class="bg-white/10 backdrop-blur rounded-3xl p-5"><p class="text-sm text-indigo-100 mb-2">총 연습</p><h4 id="totalCount" class="text-3xl font-bold">48</h4></div>
+              <div class="bg-white/10 backdrop-blur rounded-3xl p-5"><p class="text-sm text-indigo-100 mb-2">연속 학습</p><h4 class="text-3xl font-bold">7일</h4></div>
+              <div class="bg-white/10 backdrop-blur rounded-3xl p-5"><p class="text-sm text-indigo-100 mb-2">포인트</p><h4 class="text-3xl font-bold">2,430</h4></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Categories (AGT01_SELECTION): 카드를 누르면 그 카테고리로 연습 시작 -->
+        <section>
+          <div class="flex items-center justify-between mb-5">
+            <h3 class="text-2xl font-bold">대화 카테고리</h3>
+          </div>
+          <div id="categories" class="grid grid-cols-2 gap-6"></div>
+        </section>
+      </div>
+
+      <div class="col-span-4 space-y-8">
+        <!-- Recent Practice (CONV01_HISTORY) -->
+        <section class="bg-slate-900 border border-slate-800 rounded-[32px] p-6">
+          <div class="flex items-center justify-between mb-6">
+            <h3 class="text-xl font-bold">최근 연습</h3>
+            <a href="history.html" class="text-slate-400 text-sm">더보기</a>
+          </div>
+          <div id="recent" class="space-y-4"></div>
+        </section>
+
+        <!-- Daily Goal -->
+        <!-- TODO: 오늘 목표도 지금은 고정값. 실제 연습 시간/횟수로 계산하기 -->
+        <section class="bg-slate-900 border border-slate-800 rounded-[32px] p-6">
+          <h3 class="text-xl font-bold mb-5">오늘 목표</h3>
+          <div class="space-y-5">
+            <div>
+              <div class="flex justify-between text-sm mb-2"><span>연습 시간</span><span>24 / 30분</span></div>
+              <div class="h-3 bg-slate-800 rounded-full overflow-hidden"><div class="h-full w-[80%] bg-indigo-500 rounded-full"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-sm mb-2"><span>완료한 연습</span><span>4 / 5개</span></div>
+              <div class="h-3 bg-slate-800 rounded-full overflow-hidden"><div class="h-full w-[75%] bg-emerald-500 rounded-full"></div></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="js/questions.js"></script>
+<script src="js/common.js"></script>
+<script>
+  renderSidebar();
+  document.getElementById("hello").textContent = `안녕하세요, ${currentUser()} 님 👋`;
+
+  document.getElementById("categories").innerHTML = CATEGORY_CARDS.map(c => `
+    <a href="practice.html?cat=${encodeURIComponent(c.key)}"
+       class="block bg-slate-900 border border-slate-800 rounded-3xl p-7 ${c.color} transition cursor-pointer">
+      <div class="text-5xl mb-5">${c.icon}</div>
+      <h4 class="text-2xl font-semibold mb-3">${c.title}</h4>
+      <p class="text-slate-400 leading-relaxed">${c.desc}</p>
+    </a>`).join("");
+
+  // 최근 연습: 저장된 대화 기록이 있으면 그걸, 없으면 디자인 예시를 보여 줌
+  const history = loadHistory();
+  const recent = history.length
+    ? history.slice(-2).reverse().map(h => ({ title: h.situation || h.firstQuestion, sub: `${h.category} · ${new Date(h.endedAt).toLocaleString("ko-KR")}`, cat: h.category }))
+    : [{ title: "영어 카페 주문 연습", sub: "외국어 · 12분 전", cat: "외국어" }, { title: "대학 면접 대비", sub: "면접 · 어제", cat: "면접" }];
+  document.getElementById("recent").innerHTML = recent.map((r, i) => `
+    <div class="bg-slate-800 rounded-2xl p-5">
+      <p class="font-semibold">${r.title}</p>
+      <p class="text-sm text-slate-400 mt-2">${r.sub}</p>
+      <a href="practice.html?cat=${encodeURIComponent(r.cat)}" class="inline-block mt-4 ${i === 0 ? "bg-indigo-500 hover:bg-indigo-400" : "bg-slate-700 hover:bg-slate-600"} transition px-4 py-2 rounded-xl text-sm">이어하기</a>
+      <!-- TODO: '이어하기'가 이전 대화 내용을 불러오게 (지금은 같은 카테고리로 새로 시작) -->
+    </div>`).join("");
+  if (history.length) document.getElementById("totalCount").textContent = history.length;
+</script>
+</body>
+</html>

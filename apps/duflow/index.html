@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DuFlow - 홈</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<!-- 학생들이 만든 "컴퓨터 홈 화면" 문서 내용을 그대로 화면으로 옮긴 홈 대시보드 -->
+<div class="layout">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+
+    <div class="grid">
+      <section class="card hero">
+        <div>
+          <h2 id="hello"></h2>
+          <p>오늘도 듀플로우와 함께 스마트한 하루를 시작해요.<br>
+             체계적인 과제 관리로 더 나은 성과를 만들어보세요.</p>
+          <a class="btn light" href="tasks.html">내 과제 보러가기 →</a>
+        </div>
+        <div class="big-icon">💻</div>
+      </section>
+
+      <section class="card">
+        <h3>📖 과제 자동 분류</h3>
+        <div id="classified"></div>
+        <!-- TODO(Sprint 4, PERF05_CATEGORY): 지금은 고정 데이터. classify.html 에서 분류한 결과가 여기 나오게 -->
+      </section>
+
+      <section class="card">
+        <h3>AI 참여도 분석 (팀원별)</h3>
+        <table>
+          <thead><tr><th>팀원</th><th>점수</th><th>순위</th></tr></thead>
+          <tbody id="participation"></tbody>
+        </table>
+        <!-- TODO(PERF02_PARTICIPATION): 올린 문서/자료의 양과 질로 AI가 점수를 계산하게 (지금은 고정 점수) -->
+      </section>
+
+      <section class="card">
+        <h3>📂 제출함</h3>
+        <div id="submissions"></div>
+      </section>
+
+      <section class="card">
+        <h3>📅 오늘 일정</h3>
+        <div id="today"></div>
+        <!-- TODO(Sprint 2): calendar.html 데이터와 연결 -->
+      </section>
+    </div>
+  </main>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/common.js"></script>
+<script>
+  renderLayout("홈", "");
+  document.getElementById("hello").textContent = `안녕하세요, ${currentUser()}님 👋`;
+
+  document.getElementById("classified").innerHTML = DATA.classified
+    .map(c => `<div class="row"><span>${c.title}</span><span class="badge">${c.category}</span></div>`).join("");
+
+  const medals = ["🥇", "🥈", "🥉"];
+  document.getElementById("participation").innerHTML = [...DATA.participation]
+    .sort((a, b) => b.score - a.score)
+    .map((p, i) => `<tr><td>${p.name}</td><td>${p.score}</td><td>${medals[i] || "-"}</td></tr>`).join("");
+
+  const statusText = { done: "✅ 제출완료", planned: "⏳ 제출예정" };
+  document.getElementById("submissions").innerHTML = DATA.submissions
+    .map(s => `<div class="row"><span>${s.title}</span><span>${statusText[s.status]}</span></div>`).join("");
+
+  document.getElementById("today").innerHTML = DATA.today
+    .map(t => `<div class="row"><span><b>${t.time}</b> &nbsp;${t.text}</span></div>`).join("");
+</script>
+</body>
+</html>
