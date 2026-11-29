@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DuFlow - 성적 확인</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .summary { display: grid; grid-template-columns: repeat(4, 1fr); text-align: center; margin-top: 16px; }
+    .summary div { border-right: 1px solid var(--border); padding: 8px; }
+    .summary div:last-child { border-right: none; }
+    .summary p { font-size: 13px; color: var(--muted); }
+    .summary h2 { font-size: 30px; color: var(--green); margin-top: 6px; }
+    .summary h2 small { font-size: 14px; color: var(--muted); font-weight: 400; }
+    .info { margin-top: 16px; background: var(--green-light); padding: 12px 14px; border-radius: 10px; font-size: 13px; color: var(--green); }
+  </style>
+</head>
+<body>
+<!-- 학생 시안: assets/성적확인_시안.png (PERF04_GRADECHECK) -->
+<div class="layout">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+
+    <section class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div>학기 선택 &nbsp;
+          <select id="semester"><option>2024-1학기</option></select>
+          <!-- TODO: 다른 학기 데이터 추가하고 선택하면 바뀌게 -->
+        </div>
+        <button class="btn outline" onclick="alert('성적표 다운로드는 아직 만들지 않았어요.')">⬇ 성적표 다운로드</button>
+        <!-- TODO: 성적표 다운로드 (CSV 또는 인쇄) -->
+      </div>
+      <div class="summary" id="summary"></div>
+    </section>
+
+    <section class="card" style="margin-top:18px">
+      <h3>📊 과목별 성적</h3>
+      <table>
+        <thead><tr><th>과목명</th><th>교수명</th><th>학점</th><th>등급</th><th>평점</th><th>이수 구분</th></tr></thead>
+        <tbody id="subjects"></tbody>
+      </table>
+      <div class="info">ⓘ 성적은 최종 확정 전까지 변경될 수 있습니다.</div>
+    </section>
+
+    <section class="card" style="margin-top:18px">
+      <div class="todo-box">
+        <h2>🚧 아직 만들지 않은 부분 <span class="todo-tag">Sprint 4</span></h2>
+        <ul>
+          <li>과목별 점수 막대(Bar) 차트 (Chart.js)</li>
+          <li>학기 전체 평균 선 그래프</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/common.js"></script>
+<script>
+  renderLayout("성적 확인", "학기별 성적과 평점을 한눈에 확인하세요.");
+  const g = DATA.grades;
+  document.getElementById("summary").innerHTML = `
+    <div><p>평균 평점 (GPA)</p><h2>${g.gpa} <small>/ 4.5</small></h2></div>
+    <div><p>취득 학점</p><h2>${g.earned} <small>학점</small></h2></div>
+    <div><p>총 이수 학점</p><h2>${g.total} <small>학점</small></h2></div>
+    <div><p>석차</p><h2>${g.rank.split(" / ")[0]} <small>/ ${g.rank.split(" / ")[1]}</small></h2></div>`;
+  document.getElementById("subjects").innerHTML = g.subjects.map(s =>
+    `<tr><td>${s.name}</td><td>${s.prof}</td><td>${s.credit}</td><td>${s.grade}</td><td>${s.point == null ? "-" : s.point.toFixed(1)}</td><td>${s.type}</td></tr>`
+  ).join("");
+</script>
+</body>
+</html>

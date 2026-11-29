@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DuFlow - 캘린더</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<!-- 🚧 미완성 페이지: 아래 <section id="content"> 안을 채워서 완성하세요. -->
+<div class="layout">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <section id="content"></section>
+  </main>
+</div>
+<script src="js/data.js"></script>
+<script src="js/common.js"></script>
+<script>
+  renderLayout("캘린더", "");
+  // TODO: 이 안내 상자를 지우고 실제 화면을 만들기
+  renderTodo("Sprint 2", ["월간 달력 그리드", "마감일에 점 표시", "데이터는 localStorage JSON으로 저장·읽기"], null);
+</script>
+</body>
+</html>

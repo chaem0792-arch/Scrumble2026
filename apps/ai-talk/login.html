@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 대화 연습 - 로그인</title>
+  <!-- 인터넷이 안 될 때를 대비한 디자인 파일 (새 클래스를 쓰려면 아래 CDN이 필요해요) -->
+  <link rel="stylesheet" href="css/tailwind.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<!-- Colab(대화연습.ipynb)의 signup(), login() 함수와 1.로그인 / 2.회원가입 메뉴를 웹 화면으로 옮겼습니다. -->
+<body class="bg-slate-950 text-white min-h-screen flex items-center justify-center font-sans">
+  <a href="../../index.html" class="fixed top-4 left-5 text-sm text-slate-400 hover:text-white">← 동아리 허브</a>
+  <div class="w-full max-w-sm bg-slate-900 border border-slate-800 rounded-[32px] p-8">
+    <div class="flex items-center gap-4 mb-8">
+      <div class="w-14 h-14 rounded-2xl bg-indigo-500 flex items-center justify-center text-2xl font-bold shadow-lg shadow-indigo-500/30">AI</div>
+      <div><p class="text-slate-400 text-sm">AI 대화 연습</p><h1 class="text-xl font-bold">Conversation</h1></div>
+    </div>
+
+    <div class="flex gap-2 mb-6">
+      <button id="tabLogin" class="flex-1 py-2 rounded-xl bg-indigo-500">1. 로그인</button>
+      <button id="tabSignup" class="flex-1 py-2 rounded-xl bg-slate-800">2. 회원가입</button>
+    </div>
+
+    <form id="form" class="space-y-3">
+      <input id="name" placeholder="이름" class="hidden w-full bg-slate-800 rounded-xl px-4 py-3 outline-none">
+      <input id="id" placeholder="아이디 입력" required class="w-full bg-slate-800 rounded-xl px-4 py-3 outline-none">
+      <input id="pw" type="password" placeholder="비밀번호 입력" required class="w-full bg-slate-800 rounded-xl px-4 py-3 outline-none">
+      <!-- TODO(REG03_VERIFY01): 회원가입 시 이메일 인증번호 발송/확인 -->
+      <button id="submitBtn" class="w-full bg-indigo-500 hover:bg-indigo-400 rounded-xl py-3 font-semibold">로그인</button>
+    </form>
+    <p id="msg" class="text-sm mt-4 min-h-[20px]"></p>
+    <p class="text-xs text-slate-500 mt-2">체험용 계정: demo / 1234</p>
+    <!-- TODO(REG02_SOCIAL01): 카카오/네이버 소셜 로그인 -->
+  </div>
+
+<script>
+  // users = {} 회원 정보 저장 (Colab 코드와 같은 구조, 새로고침해도 남도록 localStorage 사용)
+  // TODO(SEC01_ENCRYPTION): 비밀번호를 암호화해서 저장하기
+  let mode = "login";
+  const $ = id => document.getElementById(id);
+  const users = () => JSON.parse(localStorage.getItem("aitalk_users") || "{}");
+
+  function setMode(m) {
+    mode = m;
+    $("tabLogin").className = `flex-1 py-2 rounded-xl ${m === "login" ? "bg-indigo-500" : "bg-slate-800"}`;
+    $("tabSignup").className = `flex-1 py-2 rounded-xl ${m === "signup" ? "bg-indigo-500" : "bg-slate-800"}`;
+    $("name").classList.toggle("hidden", m === "login");
+    $("submitBtn").textContent = m === "login" ? "로그인" : "회원가입";
+    $("msg").textContent = "";
+  }
+  $("tabLogin").onclick = () => setMode("login");
+  $("tabSignup").onclick = () => setMode("signup");
+
+  function signup(id, pw, name) {
+    const u = users();
+    if (u[id]) return say("이미 존재하는 아이디입니다.", true);
+    u[id] = { pw, name: name || id };
+    localStorage.setItem("aitalk_users", JSON.stringify(u));
+    say("회원가입 성공! 이제 로그인해 주세요.");
+    setMode("login");
+  }
+
+  function login(id, pw) {
+    const u = users();
+    if ((id === "demo" && pw === "1234") || (u[id] && u[id].pw === pw)) {
+      localStorage.setItem("aitalk_isLoggedIn", "true");
+      localStorage.setItem("aitalk_currentUser", u[id] ? u[id].name : "김민수");
+      location.href = "index.html"; // 로그인 성공 → 홈으로
+    } else {
+      say("아이디 또는 비밀번호가 틀렸습니다.", true);
+    }
+  }
+
+  function say(text, isError) {
+    $("msg").textContent = text;
+    $("msg").className = `text-sm mt-4 min-h-[20px] ${isError ? "text-rose-400" : "text-emerald-400"}`;
+  }
+
+  $("form").onsubmit = e => {
+    e.preventDefault();
+    const id = $("id").value.trim(), pw = $("pw").value;
+    mode === "login" ? login(id, pw) : signup(id, pw, $("name").value.trim());
+  };
+</script>
+</body>
+</html>

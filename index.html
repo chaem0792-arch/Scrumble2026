@@ -1,1 +1,120 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>스크럼블 동아리 허브</title>
+  <style>
+    :root { --bg:#f4f5fb; --card:#fff; --text:#1f2333; --muted:#6b7085; --border:#e4e6ef; --accent:#4f46e5; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; background:var(--bg); color:var(--text); }
+    header { background:linear-gradient(135deg,#4f46e5,#7c3aed); color:#fff; padding:56px 24px 72px; text-align:center; }
+    header p.small { opacity:.8; font-size:14px; letter-spacing:2px; }
+    header h1 { font-size:40px; margin:10px 0 12px; }
+    header p { opacity:.9; line-height:1.7; }
+    main { max-width:1040px; margin:-40px auto 60px; padding:0 20px; }
+    .apps { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:24px; }
+    .app { background:var(--card); border-radius:24px; overflow:hidden; box-shadow:0 8px 24px rgba(30,30,80,.08); display:flex; flex-direction:column; }
+    .thumb { height:140px; display:flex; align-items:center; justify-content:center; font-size:56px; }
+    .thumb.duflow { background:linear-gradient(135deg,#1f5c3f,#2f8a5e); }
+    .thumb.aitalk { background:linear-gradient(135deg,#0f172a,#4338ca); }
+    .body { padding:22px 24px 24px; flex:1; display:flex; flex-direction:column; }
+    .team { font-size:13px; color:var(--muted); }
+    .app h2 { font-size:22px; margin:4px 0 10px; }
+    .app p.desc { color:var(--muted); line-height:1.6; font-size:14px; margin-bottom:16px; }
+    .label { font-size:12px; font-weight:700; color:var(--muted); margin:10px 0 6px; }
+    .chips { display:flex; flex-wrap:wrap; gap:6px; }
+    .chip { font-size:12px; padding:4px 10px; border-radius:20px; }
+    .done { background:#e6f6ec; color:#1b6b3d; }
+    .todo { background:#fff3dc; color:#8a5a00; }
+    .actions { margin-top:auto; padding-top:20px; display:flex; gap:10px; }
+    .btn { flex:1; text-align:center; padding:12px; border-radius:14px; font-weight:700; text-decoration:none; font-size:15px; }
+    .btn.primary { background:var(--accent); color:#fff; }
+    .btn.primary:hover { background:#4338ca; }
+    .btn.ghost { border:1px solid var(--border); color:var(--text); }
+    .btn.ghost:hover { background:#f6f6fb; }
+    .demo { font-size:12px; color:var(--muted); margin-top:10px; text-align:center; }
+    .guide { margin-top:32px; background:var(--card); border-radius:24px; padding:26px 28px; box-shadow:0 8px 24px rgba(30,30,80,.05); }
+    .guide h3 { margin-bottom:12px; }
+    .guide ol { padding-left:20px; line-height:2; color:#3a3f55; }
+    .guide code { background:#f1f1f7; padding:2px 6px; border-radius:6px; font-size:13px; }
+    footer { text-align:center; color:var(--muted); font-size:13px; padding-bottom:40px; }
+  </style>
+</head>
+<body>
+  <header>
+    <p class="small">SCRUMBLE 2026</p>
+    <h1>🧩 스크럼블 동아리 허브</h1>
+    <p>팀별로 만들고 있는 웹앱을 여기서 바로 실행해 보세요.<br>🚧 표시가 있는 곳이 이번 동아리 시간에 바이브코딩으로 완성할 부분이에요.</p>
+  </header>
 
+  <main>
+    <div class="apps">
+
+      <!-- 팀 1: 과제관리앱 -->
+      <article class="app">
+        <div class="thumb duflow">📋</div>
+        <div class="body">
+          <span class="team">과제관리앱 팀</span>
+          <h2>DuFlow</h2>
+          <p class="desc">과제 마감, 팀 프로젝트, 참여도 평가, 성적까지 한 곳에서 관리하는 학생용 과제 관리 앱</p>
+          <div class="label">✅ 완성</div>
+          <div class="chips">
+            <span class="chip done">로그인</span><span class="chip done">회원가입</span>
+            <span class="chip done">홈 대시보드</span><span class="chip done">성적 확인</span>
+          </div>
+          <div class="label">🚧 남은 것</div>
+          <div class="chips">
+            <span class="chip todo">내 과제</span><span class="chip todo">팀 칸반</span><span class="chip todo">캘린더</span>
+            <span class="chip todo">동료 평가</span><span class="chip todo">제출함</span><span class="chip todo">AI 과제 분류</span>
+            <span class="chip todo">설정·검색</span>
+          </div>
+          <div class="actions">
+            <a class="btn primary" href="apps/duflow/login.html">▶ 앱 실행</a>
+            <a class="btn ghost" href="apps/duflow/README.md">진행 상황 보기</a>
+          </div>
+          <p class="demo">체험 계정: demo / 1234</p>
+        </div>
+      </article>
+
+      <!-- 팀 2: AI 대화 연습 -->
+      <article class="app">
+        <div class="thumb aitalk">🤖</div>
+        <div class="body">
+          <span class="team">AI 대화 연습 팀</span>
+          <h2>AI Conversation</h2>
+          <p class="desc">면접, 외국어, 친구 대화, 격식 대화를 AI와 연습하고 레벨을 올리는 대화 연습 에이전트</p>
+          <div class="label">✅ 완성</div>
+          <div class="chips">
+            <span class="chip done">로그인·회원가입</span><span class="chip done">홈</span><span class="chip done">카테고리 선택</span>
+            <span class="chip done">대화창</span><span class="chip done">대화 기록</span><span class="chip done">호칭 설정</span>
+          </div>
+          <div class="label">🚧 남은 것</div>
+          <div class="chips">
+            <span class="chip todo">AI 실제 답변</span><span class="chip todo">점수·피드백</span><span class="chip todo">레벨업</span>
+            <span class="chip todo">학습 대시보드</span><span class="chip todo">난이도 조절</span>
+          </div>
+          <div class="actions">
+            <a class="btn primary" href="apps/ai-talk/login.html">▶ 앱 실행</a>
+            <a class="btn ghost" href="apps/ai-talk/README.md">진행 상황 보기</a>
+          </div>
+          <p class="demo">체험 계정: demo / 1234</p>
+        </div>
+      </article>
+
+    </div>
+
+    <section class="guide">
+      <h3>🛠 오늘 할 일</h3>
+      <ol>
+        <li>내 팀 앱을 실행해서 🚧 표시가 있는 화면을 찾아요.</li>
+        <li>코드에서 <code>TODO</code> 를 검색하면 할 일이 모두 나와요.</li>
+        <li>하나를 골라 AI에게 부탁해요. 예: <code>"이 파일의 🚧 안내 상자를 지우고, 거기 적힌 기능을 만들어 줘"</code></li>
+        <li>완성되면 이 허브에서 다시 실행해서 확인해요.</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer>스크럼블 2026 · 각 앱은 <code>apps/</code> 폴더 안에 있어요</footer>
+</body>
+</html>
