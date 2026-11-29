@@ -21,8 +21,8 @@
     <div class="auth-card">
       <h2>Welcome Back!</h2>
       <form id="loginForm">
-        <div class="field"><span class="lbl">Username / ID</span><span class="ico">👤</span><input id="id" placeholder="Enter your ID" required></div>
-        <div class="field"><span class="lbl">Password</span><span class="ico">🔒</span><input id="pw" type="password" placeholder="••••••••••••" required><span class="eye" onclick="const i=document.getElementById('pw'); i.type = i.type==='password' ? 'text' : 'password'">👁</span></div>
+        <div class="field"><span class="lbl">Username / ID</span><span class="ico">👤</span><input id="id" placeholder="Enter your ID"></div>
+        <div class="field"><span class="lbl">Password</span><span class="ico">🔒</span><input id="pw" type="password" placeholder="Enter your password"><span class="eye" onclick="const i=document.getElementById('pw'); i.type = i.type==='password' ? 'text' : 'password'">👁</span></div>
         <!-- TODO(REG04_SCHOOL): 로그인할 때 중고등/대학 선택, 학교 이름 선택 -->
         <button class="btn-main" type="submit">Log In</button>
       </form>
@@ -40,7 +40,12 @@
 </div>
 
 <script>
+  // 로그인 (지금은 "일단 들어갈 수 있게" 만든 간단한 버전)
+  // - 아무것도 안 쓰고 Log In → 체험용 '김듀플' 계정으로 들어감
+  // - 처음 쓰는 아이디 → 그 아이디로 바로 들어감 (자동 가입)
+  // - 회원가입한 아이디 → 비밀번호가 맞아야 들어감
   // 회원 정보는 register.html 에서 localStorage("duflow_users")에 저장됨
+  // TODO(REG01_SIGNUP01): 회원가입한 사람만 로그인할 수 있게 바꾸기
   // TODO(SEC01_ENCRYPTION): 지금은 비밀번호를 그대로 저장함 → 암호화해서 저장하기
   document.getElementById("loginForm").addEventListener("submit", e => {
     e.preventDefault();
@@ -48,14 +53,18 @@
     const pw = document.getElementById("pw").value;
     const users = JSON.parse(localStorage.getItem("duflow_users") || "{}");
 
-    // 체험용 계정: demo / 1234 (회원가입 없이 둘러보기)
-    if ((id === "demo" && pw === "1234") || (users[id] && users[id].pw === pw)) {
-      localStorage.setItem("duflow_isLoggedIn", "true");
-      localStorage.setItem("duflow_currentUser", users[id] ? users[id].name : "김듀플");
-      location.href = "index.html";
-    } else {
-      document.getElementById("msg").textContent = "아이디 또는 비밀번호가 틀렸습니다.";
+    if (users[id] && users[id].pw !== pw) {
+      document.getElementById("msg").textContent = "비밀번호가 틀렸습니다.";
+      return;
     }
+
+    let name = "김듀플";
+    if (users[id]) name = users[id].name;
+    else if (id) name = id;
+
+    localStorage.setItem("duflow_loggedIn", "true");
+    localStorage.setItem("duflow_currentUser", name);
+    location.href = "index.html";
   });
 </script>
 </body>

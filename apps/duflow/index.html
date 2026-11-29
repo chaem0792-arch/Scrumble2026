@@ -1,88 +1,464 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DuFlow - 홈</title>
-  <link rel="stylesheet" href="css/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DuFlow - 스마트한 과제 관리</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Malgun Gothic', sans-serif;
+        }
+
+        body {
+            display: flex;
+            background-color: #f8f9fa;
+            color: #333;
+        }
+
+        /* 사이드바 */
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            background-color: #ffffff;
+            border-right: 1px solid #e9ecef;
+            padding: 20px;
+            position: fixed;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #1b4d3e;
+            margin-bottom: 30px;
+        }
+
+        .menu-list {
+            list-style: none;
+        }
+
+        .menu-item {
+            padding: 12px 15px;
+            margin-bottom: 5px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+
+        .menu-item:hover, .menu-item.active {
+            background-color: #e8f5e9;
+            color: #1b4d3e;
+        }
+
+        .pro-banner {
+            background-color: #fff3cd;
+            border: 1px solid #ffeeba;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 30px;
+            font-size: 13px;
+        }
+        .pro-banner a {
+            color: #856404;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* 메인 콘텐츠 */
+        .main-content {
+            margin-left: 250px;
+            width: calc(100% - 250px);
+            padding: 40px;
+        }
+
+        /* 헤더 */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .user-status {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 18px;
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 15px;
+            font-size: 20px;
+            cursor: pointer;
+            align-items: center;
+            position: relative;
+        }
+
+        /* 👤 아이콘 버튼 */
+        .icon-user {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: #e8f5e9;
+            border: 2px solid #1b4d3e;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 17px;
+            position: relative;
+            transition: background 0.2s;
+        }
+
+        .icon-user:hover {
+            background-color: #d0edda;
+        }
+
+        /* 프로필 드롭다운 */
+        .profile-dropdown {
+            display: none;
+            position: absolute;
+            top: calc(100% + 10px);
+            right: 0;
+            width: 220px;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+            border: 1px solid #e9ecef;
+            z-index: 200;
+            overflow: hidden;
+        }
+
+        .profile-dropdown.open {
+            display: block;
+        }
+
+        .profile-header {
+            padding: 16px 18px;
+            background-color: #f0faf4;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .profile-name {
+            font-size: 15px;
+            font-weight: bold;
+            color: #1b4d3e;
+            margin-bottom: 3px;
+        }
+
+        .profile-role {
+            font-size: 12px;
+            color: #888;
+        }
+
+        .dropdown-menu {
+            padding: 8px 0;
+        }
+
+        .dropdown-item {
+            padding: 10px 18px;
+            font-size: 14px;
+            color: #333;
+            cursor: pointer;
+            transition: background 0.15s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .dropdown-item:hover {
+            background-color: #f8f9fa;
+        }
+
+        .dropdown-item.logout {
+            color: #d9534f;
+            border-top: 1px solid #e9ecef;
+            margin-top: 4px;
+        }
+
+        .dropdown-item.logout:hover {
+            background-color: #fff5f5;
+        }
+
+        /* 웰컴 배너 */
+        .welcome-box {
+            background-color: #ffffff;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+        .welcome-box h2 {
+            margin-bottom: 10px;
+        }
+        .btn-link {
+            color: #1b4d3e;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        /* 대시보드 그리드 */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .card {
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .card h3 {
+            margin-bottom: 15px;
+            font-size: 16px;
+            color: #1b4d3e;
+            border-bottom: 2px solid #e8f5e9;
+            padding-bottom: 8px;
+        }
+
+        .category-list {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .category-item {
+            background: #f1f3f5;
+            padding: 10px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+
+        .ranking-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+        .ranking-table th, .ranking-table td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #e9ecef;
+        }
+        .ranking-table th {
+            background-color: #f8f9fa;
+        }
+
+        .submission-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #f1f3f5;
+            font-size: 14px;
+        }
+        .status-done { color: green; font-weight: bold; }
+        .status-yet  { color: orange; font-weight: bold; }
+
+        .schedule-item {
+            display: flex;
+            gap: 15px;
+            padding: 10px 0;
+            font-size: 14px;
+        }
+        .schedule-time {
+            color: #1b4d3e;
+            font-weight: bold;
+            min-width: 50px;
+        }
+
+        /* 드롭다운 외부 클릭 닫기용 오버레이 */
+        .overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+        }
+        .overlay.open {
+            display: block;
+        }
+    </style>
 </head>
 <body>
-<!-- 학생들이 만든 "컴퓨터 홈 화면" 문서 내용을 그대로 화면으로 옮긴 홈 대시보드 -->
-<div class="layout">
-  <aside class="sidebar" id="sidebar"></aside>
-  <main class="main">
-    <header class="topbar" id="topbar"></header>
 
-    <div class="grid">
-      <section class="card hero">
-        <div>
-          <p class="hello" id="hello"></p>
-          <h2>오늘도 듀플로우와 함께<br>스마트한 하루를 시작해요.</h2>
-          <p>체계적인 과제 관리로 더 나은 성과를 만들어보세요.</p>
-          <a class="btn light" href="tasks.html">내 과제 보러가기 →</a>
+    <div class="sidebar">
+        <div class="logo">DuFlow</div>
+        <ul class="menu-list">
+            <li class="menu-item active">🏠 홈</li>
+            <li class="menu-item" onclick="window.location.href='tasks.html'">📋 내 과제</li>
+            <li class="menu-item" onclick="window.location.href='team.html'">👥 팀 프로젝트</li>
+            <li class="menu-item" onclick="window.location.href='classify.html'">📖 과제 자동 분류</li>
+            <li class="menu-item" onclick="window.location.href='submit.html'">📂 제출함</li>
+            <li class="menu-item" onclick="window.location.href='calendar.html'">📅 캘린더</li>
+            <li class="menu-item" onclick="window.location.href='professors.html'">👨‍🏫 교수 소개</li>
+            <li class="menu-item" onclick="window.location.href='grade.html'">📊 성적 확인</li>
+            <li class="menu-item" onclick="window.location.href='meeting.html'">🎥 화상회의</li>
+            <li class="menu-item" onclick="window.location.href='settings.html'">⚙ 설정</li>
+        </ul>
+
+        <div class="pro-banner">
+            <strong>👑 DuFlow Pro</strong><br>
+            더 강력한 AI 기능 경험하기<br>
+            <a href="#">자세히 보기 →</a>
         </div>
-        <div class="big-icon">💻</div>
-      </section>
-
-      <section class="card">
-        <h3>📖 과제 자동 분류</h3>
-        <div id="classified"></div>
-        <!-- TODO(Sprint 4, PERF05_CATEGORY): 지금은 고정 데이터. classify.html 에서 분류한 결과가 여기 나오게 -->
-      </section>
-
-      <!-- 원본 홈 화면 문서에 있던 '회원가입' 상자 -->
-      <section class="card">
-        <h3>회원가입</h3>
-        <div style="display:flex;gap:10px">
-          <a class="btn" href="register.html">회원가입</a>
-          <a class="btn outline" href="login.html">로그인</a>
-        </div>
-        <!-- TODO: 이미 로그인한 사람에게 이 상자를 보여 줄지 팀에서 정하기 -->
-      </section>
-
-      <section class="card">
-        <h3>AI 참여도 분석 (팀원별)</h3>
-        <table>
-          <thead><tr><th>팀원</th><th>점수</th><th>순위</th></tr></thead>
-          <tbody id="participation"></tbody>
-        </table>
-        <!-- TODO(PERF02_PARTICIPATION): 올린 문서/자료의 양과 질로 AI가 점수를 계산하게 (지금은 고정 점수) -->
-      </section>
-
-      <section class="card">
-        <h3>📂 제출함</h3>
-        <div id="submissions"></div>
-      </section>
-
-      <section class="card">
-        <h3>📅 오늘 일정</h3>
-        <div id="today"></div>
-        <!-- TODO(Sprint 2): calendar.html 데이터와 연결 -->
-      </section>
     </div>
-  </main>
-</div>
 
-<script src="js/data.js"></script>
-<script src="js/common.js"></script>
-<script>
-  renderLayout("", "");
-  document.getElementById("hello").textContent = `안녕하세요, ${currentUser()}님 👋`;
+    <div class="main-content">
 
-  document.getElementById("classified").innerHTML = DATA.classified
-    .map(c => `<div class="row"><span>${c.title}</span><span class="badge">${c.category}</span></div>`).join("");
+        <div class="header">
+            <div class="user-status">
+                <strong id="greetingText">안녕하세요 👋</strong>
+            </div>
 
-  const medals = ["🥇", "🥈", "🥉"];
-  document.getElementById("participation").innerHTML = [...DATA.participation]
-    .sort((a, b) => b.score - a.score)
-    .map((p, i) => `<tr><td>${p.name}</td><td>${p.score}</td><td>${medals[i] || "-"}</td></tr>`).join("");
+            <div class="header-icons">
+                <span>🔔</span>
+                <span>✉</span>
 
-  const statusText = { done: "✅ 제출완료", planned: "⏳ 제출예정" };
-  document.getElementById("submissions").innerHTML = DATA.submissions
-    .map(s => `<div class="row"><span>${s.title}</span><span>${statusText[s.status]}</span></div>`).join("");
+                <!-- 👤 유저 아이콘 -->
+                <div class="icon-user" id="userIconBtn" onclick="toggleProfile(event)">
+                    👤
+                </div>
 
-  document.getElementById("today").innerHTML = DATA.today
-    .map(t => `<div class="row"><span><b>${t.time}</b> &nbsp;${t.text}</span></div>`).join("");
-</script>
+                <!-- 프로필 드롭다운 (로그인 상태일 때) -->
+                <div class="profile-dropdown" id="profileDropdown">
+                    <div class="profile-header">
+                        <div class="profile-name" id="dropdownName">이름</div>
+                        <div class="profile-role" id="dropdownRole">학생</div>
+                    </div>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-item">👤 &nbsp;내 프로필</div>
+                        <div class="dropdown-item" onclick="location.href='settings.html'">⚙ &nbsp;설정</div>
+                        <div class="dropdown-item" onclick="location.href='../../index.html'">🧩 &nbsp;동아리 허브</div>
+                        <div class="dropdown-item logout" onclick="doLogout()">🚪 &nbsp;로그아웃</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 드롭다운 외부 클릭 시 닫기 -->
+        <div class="overlay" id="overlay" onclick="closeProfile()"></div>
+
+        <div class="welcome-box">
+            <h2>오늘도 듀플로우와 함께 스마트한 하루를 시작해요.</h2>
+            <p>체계적인 과제 관리로 더 나은 성과를 만들어보세요.</p>
+            <a href="tasks.html" class="btn-link">내 과제 보러가기 →</a>
+        </div>
+
+        <div class="dashboard-grid">
+
+            <div class="card">
+                <h3>📖 과제 자동 분류</h3>
+                <div class="category-list">
+                    <div class="category-item"><strong>국어교육론 과제</strong> <span style="color:#666; font-size:12px;">| 국어교육</span></div>
+                    <div class="category-item"><strong>교육공학 리포트</strong> <span style="color:#666; font-size:12px;">| 교육공학</span></div>
+                </div>
+                <div style="margin-top: 15px; font-size: 12px; color: #888;">
+                    * 로그인 정보: 대학 (학교 선택 기능 연동 완료)
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>📊 AI 참여도 분석 (팀원별)</h3>
+                <table class="ranking-table">
+                    <thead>
+                        <tr>
+                            <th>순위</th>
+                            <th>팀원</th>
+                            <th>점수</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>🥇 1등</td><td><strong>김듀플(나)</strong></td><td>92점</td></tr>
+                        <tr><td>🥈 2등</td><td>이서연</td><td>85점</td></tr>
+                        <tr><td>🥉 3등</td><td>박지훈</td><td>78점</td></tr>
+                        <tr><td>4등</td><td>최은지</td><td>72점</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card">
+                <h3>📂 제출함</h3>
+                <div class="submission-item">
+                    <span>국어교육론 과제</span>
+                    <span class="status-done">✅ 제출완료</span>
+                </div>
+                <div class="submission-item">
+                    <span>교육공학 리포트</span>
+                    <span class="status-yet">⏳ 제출예정</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>📅 오늘 일정</h3>
+                <div class="schedule-item">
+                    <span class="schedule-time">10:00</span>
+                    <span>국어교육론 과제 마감</span>
+                </div>
+                <div class="schedule-item">
+                    <span class="schedule-time">14:00</span>
+                    <span>팀 프로젝트 회의 (화상회의 기능 연동 예정)</span>
+                </div>
+                <div class="schedule-item">
+                    <span class="schedule-time">17:00</span>
+                    <span>교육공학 리포트 제출</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        /* ── 로그인 상태 초기화 ── */
+        const isLoggedIn   = localStorage.getItem('duflow_loggedIn') === 'true';
+        const currentUser  = localStorage.getItem('duflow_currentUser') || '';
+        const currentRole  = localStorage.getItem('duflow_currentRole')  || '학생';
+
+        // 인사말 업데이트
+        document.getElementById('greetingText').textContent =
+            isLoggedIn ? `안녕하세요, ${currentUser}님 👋` : '안녕하세요 👋';
+
+        // 드롭다운 이름/역할 세팅
+        if (isLoggedIn) {
+            document.getElementById('dropdownName').textContent = currentUser;
+            document.getElementById('dropdownRole').textContent = currentRole;
+        }
+
+        /* ── 👤 아이콘 클릭 ── */
+        function toggleProfile(e) {
+            e.stopPropagation();
+            if (!isLoggedIn) {
+                // 비로그인 → 로그인 페이지로 이동
+                location.href = 'login.html';
+                return;
+            }
+            const dropdown = document.getElementById('profileDropdown');
+            const overlay  = document.getElementById('overlay');
+            const isOpen   = dropdown.classList.contains('open');
+
+            dropdown.classList.toggle('open', !isOpen);
+            overlay.classList.toggle('open', !isOpen);
+        }
+
+        /* ── 외부 클릭 시 닫기 ── */
+        function closeProfile() {
+            document.getElementById('profileDropdown').classList.remove('open');
+            document.getElementById('overlay').classList.remove('open');
+        }
+
+        /* ── 로그아웃 ── */
+        function doLogout() {
+            localStorage.removeItem('duflow_loggedIn');
+            localStorage.removeItem('duflow_currentUser');
+            localStorage.removeItem('duflow_currentRole');
+            location.href = 'login.html';
+        }
+    </script>
+
 </body>
 </html>
