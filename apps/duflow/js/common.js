@@ -45,7 +45,6 @@ function renderLayout(title, sub) {
   ).join("");
 
   document.getElementById("sidebar").innerHTML = `
-    <a href="../../index.html" style="font-size:12px;color:#6b7280;margin:0 8px 6px;display:block">← 동아리 허브</a>
     <div class="logo">DuFlow</div>
     <nav class="menu">${menuHtml}</nav>
     <div class="pro-box">
@@ -55,17 +54,22 @@ function renderLayout(title, sub) {
       <!-- TODO: DuFlow Pro 안내 페이지 (기획 필요) -->
     </div>`;
 
+  // 상단바: 원본 "🔔 ✉ 👤 김듀플" 그대로. 👤 이름을 누르면 로그아웃/동아리 허브 메뉴가 열림
   document.getElementById("topbar").innerHTML = `
     <div>
-      <h1>${title}</h1>
+      ${title ? `<h1>${title}</h1>` : ""}
       ${sub ? `<p>${sub}</p>` : ""}
     </div>
     <div class="top-icons">
       <!-- TODO(Sprint 4): 상단 검색창 → search.html?q= 로 전달 -->
       <span title="알림 (미구현)">🔔</span>
       <span title="메시지 (미구현)">✉</span>
-      <span class="user">👤 ${currentUser()}</span>
-      <button class="logout" onclick="logout()">로그아웃</button>
+      <span class="user user-menu" onclick="this.classList.toggle('open')">👤 ${currentUser()}
+        <span class="dropdown">
+          <a href="#" onclick="logout(); return false;">로그아웃</a>
+          <a href="../../index.html">← 동아리 허브</a>
+        </span>
+      </span>
     </div>`;
 }
 
