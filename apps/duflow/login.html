@@ -62,7 +62,7 @@
     if (users[id]) name = users[id].name;
     else if (id) name = id;
 
-    localStorage.setItem("duflow_isLoggedIn", "true");
+    localStorage.setItem("duflow_loggedIn", "true");
     localStorage.setItem("duflow_currentUser", name);
     location.href = "index.html";
   });

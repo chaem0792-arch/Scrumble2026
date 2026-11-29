@@ -23,13 +23,13 @@ function currentUser() {
 
 // 로그인 안 했으면 login.html 로 보내기
 function requireLogin() {
-  if (localStorage.getItem("duflow_isLoggedIn") !== "true") {
+  if (localStorage.getItem("duflow_loggedIn") !== "true") {
     location.href = "login.html";
   }
 }
 
 function logout() {
-  localStorage.removeItem("duflow_isLoggedIn");
+  localStorage.removeItem("duflow_loggedIn");
   localStorage.removeItem("duflow_currentUser");
   location.href = "login.html";
 }
