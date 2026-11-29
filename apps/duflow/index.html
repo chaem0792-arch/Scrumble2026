@@ -16,9 +16,9 @@
     <div class="grid">
       <section class="card hero">
         <div>
-          <h2 id="hello"></h2>
-          <p>오늘도 듀플로우와 함께 스마트한 하루를 시작해요.<br>
-             체계적인 과제 관리로 더 나은 성과를 만들어보세요.</p>
+          <p class="hello" id="hello"></p>
+          <h2>오늘도 듀플로우와 함께<br>스마트한 하루를 시작해요.</h2>
+          <p>체계적인 과제 관리로 더 나은 성과를 만들어보세요.</p>
           <a class="btn light" href="tasks.html">내 과제 보러가기 →</a>
         </div>
         <div class="big-icon">💻</div>
@@ -28,6 +28,16 @@
         <h3>📖 과제 자동 분류</h3>
         <div id="classified"></div>
         <!-- TODO(Sprint 4, PERF05_CATEGORY): 지금은 고정 데이터. classify.html 에서 분류한 결과가 여기 나오게 -->
+      </section>
+
+      <!-- 원본 홈 화면 문서에 있던 '회원가입' 상자 -->
+      <section class="card">
+        <h3>회원가입</h3>
+        <div style="display:flex;gap:10px">
+          <a class="btn" href="register.html">회원가입</a>
+          <a class="btn outline" href="login.html">로그인</a>
+        </div>
+        <!-- TODO: 이미 로그인한 사람에게 이 상자를 보여 줄지 팀에서 정하기 -->
       </section>
 
       <section class="card">
@@ -56,7 +66,7 @@
 <script src="js/data.js"></script>
 <script src="js/common.js"></script>
 <script>
-  renderLayout("홈", "");
+  renderLayout("", "");
   document.getElementById("hello").textContent = `안녕하세요, ${currentUser()}님 👋`;
 
   document.getElementById("classified").innerHTML = DATA.classified

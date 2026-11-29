@@ -38,22 +38,27 @@ function renderSidebar() {
   }).join("");
 
   document.getElementById("sidebar").innerHTML = `
-    <a href="../../index.html" class="text-xs text-slate-500 hover:text-white mb-4 block">← 동아리 허브</a>
     <div class="flex items-center gap-4 mb-12">
       <div class="w-14 h-14 rounded-2xl bg-indigo-500 flex items-center justify-center text-2xl font-bold shadow-lg shadow-indigo-500/30">AI</div>
       <div><p class="text-slate-400 text-sm">AI 대화 연습</p><h1 class="text-xl font-bold">Conversation</h1></div>
     </div>
     <nav class="space-y-3">${items}</nav>
-    <div class="mt-auto bg-slate-800 rounded-3xl p-4 border border-slate-700">
-      <div class="flex items-center gap-4">
-        <div class="w-14 h-14 rounded-2xl bg-indigo-500 flex items-center justify-center text-xl">🧠</div>
-        <div>
-          <p class="font-semibold">${currentUser()}</p>
-          <p class="text-sm text-slate-400">Lv.12</p>
-          <!-- TODO(AGT03_LEV): 레벨을 실제 점수로 계산하기 (지금은 고정값) -->
+    <!-- Bottom Profile (학생 원본 그대로). 누르면 로그아웃/동아리 허브 메뉴가 열림 -->
+    <div class="mt-auto relative">
+      <div id="profileMenu" class="hidden absolute bottom-full mb-2 left-0 right-0 bg-slate-800 border border-slate-700 rounded-2xl overflow-hidden text-sm">
+        <a href="#" onclick="logout(); return false;" class="block px-4 py-3 hover:bg-slate-700">로그아웃</a>
+        <a href="../../index.html" class="block px-4 py-3 hover:bg-slate-700">← 동아리 허브</a>
+      </div>
+      <div onclick="document.getElementById('profileMenu').classList.toggle('hidden')" class="cursor-pointer bg-slate-800 rounded-3xl p-4 border border-slate-700">
+        <div class="flex items-center gap-4">
+          <div class="w-14 h-14 rounded-2xl bg-indigo-500 flex items-center justify-center text-xl">🧠</div>
+          <div>
+            <p class="font-semibold">${currentUser()}</p>
+            <p class="text-sm text-slate-400">Lv.12</p>
+            <!-- TODO(AGT03_LEV): 레벨을 실제 점수로 계산하기 (지금은 고정값) -->
+          </div>
         </div>
       </div>
-      <button onclick="logout()" class="mt-3 w-full text-sm text-slate-400 hover:text-white">로그아웃</button>
     </div>`;
 }
 
