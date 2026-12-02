@@ -4,75 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DuFlow - 스마트한 과제 관리</title>
+    <!-- 사이드바·본문 틀은 다른 페이지와 같은 공통 스타일(css/style.css)을 씁니다 -->
+    <link rel="stylesheet" href="css/style.css">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Malgun Gothic', sans-serif;
-        }
-
-        body {
-            display: flex;
-            background-color: #f8f9fa;
-            color: #333;
-        }
-
-        /* 사이드바 */
-        .sidebar {
-            width: 250px;
-            height: 100vh;
-            background-color: #ffffff;
-            border-right: 1px solid #e9ecef;
-            padding: 20px;
-            position: fixed;
-        }
-
-        .logo {
-            font-size: 24px;
-            font-weight: bold;
-            color: #1b4d3e;
-            margin-bottom: 30px;
-        }
-
-        .menu-list {
-            list-style: none;
-        }
-
-        .menu-item {
-            padding: 12px 15px;
-            margin-bottom: 5px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-weight: 500;
-            transition: background 0.2s;
-        }
-
-        .menu-item:hover, .menu-item.active {
-            background-color: #e8f5e9;
-            color: #1b4d3e;
-        }
-
-        .pro-banner {
-            background-color: #fff3cd;
-            border: 1px solid #ffeeba;
-            padding: 15px;
-            border-radius: 8px;
-            margin-top: 30px;
-            font-size: 13px;
-        }
-        .pro-banner a {
-            color: #856404;
-            text-decoration: none;
-            font-weight: bold;
-        }
-
-        /* 메인 콘텐츠 */
-        .main-content {
-            margin-left: 250px;
-            width: calc(100% - 250px);
-            padding: 40px;
-        }
+        /* 사이드바(.sidebar)와 본문(.main) 스타일은 css/style.css 에 있습니다 */
 
         /* 헤더 */
         .header {
@@ -176,7 +111,9 @@
 
         .dropdown-item.logout {
             color: #d9534f;
+            border: none;
             border-top: 1px solid #e9ecef;
+            border-radius: 0;
             margin-top: 4px;
         }
 
@@ -287,29 +224,11 @@
 </head>
 <body>
 
-    <div class="sidebar">
-        <div class="logo">DuFlow</div>
-        <ul class="menu-list">
-            <li class="menu-item active">🏠 홈</li>
-            <li class="menu-item" onclick="window.location.href='tasks.html'">📋 내 과제</li>
-            <li class="menu-item" onclick="window.location.href='team.html'">👥 팀 프로젝트</li>
-            <li class="menu-item" onclick="window.location.href='classify.html'">📖 과제 자동 분류</li>
-            <li class="menu-item" onclick="window.location.href='submit.html'">📂 제출함</li>
-            <li class="menu-item" onclick="window.location.href='calendar.html'">📅 캘린더</li>
-            <li class="menu-item" onclick="window.location.href='professors.html'">👨‍🏫 교수 소개</li>
-            <li class="menu-item" onclick="window.location.href='grade.html'">📊 성적 확인</li>
-            <li class="menu-item" onclick="window.location.href='meeting.html'">🎥 화상회의</li>
-            <li class="menu-item" onclick="window.location.href='settings.html'">⚙ 설정</li>
-        </ul>
+<div class="layout">
+    <!-- 사이드바: js/common.js 의 renderSidebar() 가 다른 페이지와 똑같이 그려 줍니다 -->
+    <aside class="sidebar" id="sidebar"></aside>
 
-        <div class="pro-banner">
-            <strong>👑 DuFlow Pro</strong><br>
-            더 강력한 AI 기능 경험하기<br>
-            <a href="#">자세히 보기 →</a>
-        </div>
-    </div>
-
-    <div class="main-content">
+    <main class="main">
 
         <div class="header">
             <div class="user-status">
@@ -411,21 +330,26 @@
             </div>
 
         </div>
-    </div>
+    </main>
+</div>
 
+    <script src="js/common.js"></script>
     <script>
+        /* ── 사이드바: 다른 페이지와 같은 공통 사이드바 그리기 ── */
+        renderSidebar();
+
         /* ── 로그인 상태 초기화 ── */
         const isLoggedIn   = localStorage.getItem('duflow_loggedIn') === 'true';
-        const currentUser  = localStorage.getItem('duflow_currentUser') || '';
+        const userName     = localStorage.getItem('duflow_currentUser') || '';
         const currentRole  = localStorage.getItem('duflow_currentRole')  || '학생';
 
         // 인사말 업데이트
         document.getElementById('greetingText').textContent =
-            isLoggedIn ? `안녕하세요, ${currentUser}님 👋` : '안녕하세요 👋';
+            isLoggedIn ? `안녕하세요, ${userName}님 👋` : '안녕하세요 👋';
 
         // 드롭다운 이름/역할 세팅
         if (isLoggedIn) {
-            document.getElementById('dropdownName').textContent = currentUser;
+            document.getElementById('dropdownName').textContent = userName;
             document.getElementById('dropdownRole').textContent = currentRole;
         }
 

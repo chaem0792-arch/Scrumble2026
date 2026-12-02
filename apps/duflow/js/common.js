@@ -34,10 +34,8 @@ function logout() {
   location.href = "login.html";
 }
 
-// 사이드바 + 상단바 그리기
-// title: 페이지 제목, sub: 제목 아래 설명
-function renderLayout(title, sub) {
-  requireLogin();
+// 사이드바만 그리기 (홈 index.html 처럼 상단바를 따로 가진 페이지도 씀)
+function renderSidebar() {
   const page = location.pathname.split("/").pop() || "index.html";
 
   const menuHtml = MENU.map(m =>
@@ -53,6 +51,13 @@ function renderLayout(title, sub) {
       <a href="#" onclick="alert('아직 준비 중이에요!'); return false;"><b>자세히 보기 →</b></a>
       <!-- TODO: DuFlow Pro 안내 페이지 (기획 필요) -->
     </div>`;
+}
+
+// 사이드바 + 상단바 그리기
+// title: 페이지 제목, sub: 제목 아래 설명
+function renderLayout(title, sub) {
+  requireLogin();
+  renderSidebar();
 
   // 상단바: 원본 "🔔 ✉ 👤 김듀플" 그대로. 👤 이름을 누르면 로그아웃/동아리 허브 메뉴가 열림
   document.getElementById("topbar").innerHTML = `
